@@ -21,3 +21,6 @@
 /.build/
 **/.build/
 **/local-only/
+!/phone/res/raw/support_wechat.png
+!/phone/res/raw/support_alipay.jpg
+!/.github/FUNDING.yml

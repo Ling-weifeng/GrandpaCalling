@@ -55,7 +55,7 @@ foreach ($side in $targets) {
         & "$bin\keytool.exe" '-J-Duser.language=en' -genkeypair -keystore $ks -storepass:file $pw -keypass:file $pw -alias test -keyalg RSA -keysize 2048 -validity 365 -dname "CN=QSD $side TEST ONLY"
         $signing[$side]=@('--ks',$ks,'--ks-pass',"file:$pw")
         $params=$signing[$side]
-        $version=if ($side -eq "phone") {22} else {20}
+        $version=if ($side -eq "phone") {23} else {20}
         $apk="$run\QSD-$side-0.$version-$mode.apk"
         & "$bin\java.exe" -jar "$bt\lib\apksigner.jar" sign @params --out $apk "$obj\aligned.apk"
         $result=& "$bin\java.exe" -jar "$bt\lib\apksigner.jar" verify --verbose --print-certs $apk

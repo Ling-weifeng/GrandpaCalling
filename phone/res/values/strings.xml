@@ -1,6 +1,6 @@
 <resources>
     <string name="app_name">爷爷来了</string>
-    <string name="reader_name">爷爷来了 0.22 · 微信锁屏辅助</string>
+    <string name="reader_name">爷爷来了 0.23 · 微信锁屏辅助</string>
     <string name="caller_id_name">爷爷来了 · 来电识别（仅提醒）</string>
     <string name="reader_description">需在应用内同意。同步期间识别微信来电界面的按钮、点击和通话计时，用于通知电视。单独同意锁屏辅助后，可在提醒出现前核对微信锁屏来电界面与名单内通知。可能接触其他微信文字。不代操作、不截图、不保存或发送界面原文。</string>
 </resources>

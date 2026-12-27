@@ -107,7 +107,7 @@ public final class Probe extends NotificationListenerService {
             String guard = power.acquire(Probe.this);
             SmartFinder.start(Probe.this, prefs(), token);
             tv.sendFor(Probe.this,prefs(),prefs().getString("wxId:"+caller,""),"ring", token, prefs().getString("alias:" + caller, caller), type, r -> log("来电 · " + r));
-            log("来电开始 · 0.22 · Android API " + Build.VERSION.SDK_INT
+            log("来电开始 · 0.23 · Android API " + Build.VERSION.SDK_INT
                 + (session.invite < 0 ? " · 微信锁屏界面" : " · A #" + session.invite)
                 + " / B #" + session.state + " · " + guard
                 + (autoAudio ? " · 音频判断开" : " · 音频仅记录"));

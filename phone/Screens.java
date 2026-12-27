@@ -36,8 +36,13 @@ final class Screens {
   home=page();family=page();settings=page();
   LinearLayout banner=stack(a,true);pad(banner,18,16);
   square(banner,icon(a,"grandpa",0),49);
-  banner.addView(text(a,"  爷爷来了",29,INK,true));
-  banner.addView(text(a,"  ✦",22,0xffffae00,true));home.addView(banner);
+  android.text.SpannableString slogan=new android.text.SpannableString("让家人的来电看得见");
+  slogan.setSpan(new android.text.style.ForegroundColorSpan(0xffb44300),6,slogan.length(),0);
+  TextView headline=text(a,"",24,INK,true);
+  headline.setText(slogan);headline.setPadding(a.dp(13),0,0,0);
+  headline.setAutoSizeTextTypeUniformWithConfiguration(18,24,1,android.util.TypedValue.COMPLEX_UNIT_SP);
+  headline.setMaxLines(2);
+  flex(banner,headline);home.addView(banner);
   ImageView room=icon(a,"lounge",0);room.setAdjustViewBounds(true);room.setMaxHeight(a.dp(235));
   room.setScaleType(ImageView.ScaleType.CENTER_CROP);home.addView(room,-1,-2);
   LinearLayout area=stack(a,false);pad(area,14,0);space(home,area,-12);
@@ -123,7 +128,7 @@ final class Screens {
  TextView entry(String glyph,String title,int dest,int color){
   LinearLayout l=row(glyph,title,color);TextView t=text(a,"",15,GREEN,true);l.addView(t);
   l.addView(center(a,"  ›",22,MUTED));
-  l.setOnClickListener(v->{if(dest>=0)go(dest);else new AlertDialog.Builder(a).setTitle("爷爷来了  0.22")
+  l.setOnClickListener(v->{if(dest>=0)go(dest);else new AlertDialog.Builder(a).setTitle("爷爷来了  0.23")
    .setMessage("家人的来电，在客厅电视上提醒。\n\n仅限可信家庭网络。配对码、连接密钥、称呼、照片和录音会明文传输，请先征得家人同意。此测试版使用电子寻机提示音。").setPositiveButton("知道了",null).show();});return t;
  }
  Switch preference(String glyph,String label,String key){
@@ -149,7 +154,10 @@ final class Screens {
   phoneAccess=entry("phone","普通电话",4,0xff169b73);wxAccess=entry("wx","微信通知",6,0xff26ab22);
   lock=entry("lock","锁屏辅助与后台",7,0xffef9400);
   group("更多");entry("pulse","运行自检",5,0xff21b347);entry("clock","同步记录",8,0xff338ecb);
-  entry("info","关于爷爷来了",-1,INK);install(a,root);go(n);
+  entry("info","关于爷爷来了",-1,INK);
+  entry("heart","支持作者",pages.getChildCount(),MUTED);
+  Support.setup(a,section("支持作者"));
+  install(a,root);go(n);
  }
  void status(String tv,boolean paired){
   boolean online=tv.startsWith("电视在线"),running=paired&&a.p.getBoolean("run",false);
